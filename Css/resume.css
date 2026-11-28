@@ -1,0 +1,92 @@
+/* Resume page. Loads after style.css and reuses its colors, fonts and glass look. */
+
+/* page header: same dotted grid + gold glow idea as the home hero */
+.page-head{position:relative;text-align:center;overflow:hidden;padding:clamp(130px,16vw,190px) 0 clamp(2rem,5vw,3.5rem);
+background:radial-gradient(60% 70% at 50% 0%,rgba(170,121,30,.28),transparent 70%),radial-gradient(rgba(236,225,226,.12) 1px,transparent 1px);
+background-size:auto,22px 22px}
+.page-head h1{margin-inline:auto;max-width:15ch}
+.page-head .lead{margin-inline:auto}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;margin-top:1.8rem}
+.chips span{padding:.45rem 1.1rem;border:1px solid rgba(170,121,30,.4);border-radius:999px;background:rgba(236,225,226,.05);
+backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:.95rem;color:var(--blue)}
+
+/* projects: one portrait card size, whatever the number of projects */
+.work{position:relative;padding-top:clamp(2rem,5vw,3rem);
+background:radial-gradient(55% 45% at 50% 0%,rgba(170,121,30,.1),transparent 65%)}
+.work .grid{display:grid;grid-template-columns:repeat(auto-fill,272px);justify-content:center;align-items:stretch;margin:0;gap:1.6rem;
+counter-reset:work}
+.work .grid > *{counter-increment:work}
+.work figure{position:relative;display:flex;flex-direction:column;width:100%;overflow:hidden;padding:.6rem;border:1px solid rgba(170,121,30,.28);border-radius:calc(var(--r) + 8px);
+background:linear-gradient(160deg,rgba(236,225,226,.08),rgba(42,34,41,.5))}
+.work figure.reveal{transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .4s,translate .35s ease}
+.work figure::before{content:counter(work,decimal-leading-zero);position:absolute;z-index:2;top:1.15rem;left:1.15rem;
+padding:.25rem .55rem;border:1px solid rgba(236,225,226,.25);border-radius:999px;background:rgba(20,16,22,.55);
+backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font:600 .7rem/1 var(--fb);letter-spacing:.14em;color:var(--blue);
+opacity:.85;transition:opacity .3s,border-color .3s}
+.work a.work-card:hover figure{translate:0 -6px;border-color:rgba(170,121,30,.7);box-shadow:0 24px 54px rgba(0,0,0,.48)}
+.work a.work-card:hover figure::before{opacity:1;border-color:rgba(224,173,74,.55)}
+.work figure img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:var(--r);background:var(--mist);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.work a.work-card:hover img{transform:scale(1.04)}
+.work figcaption{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:.55rem;min-height:5.4rem;
+margin-top:.15rem;padding:.85rem .55rem .5rem;border-top:1px solid rgba(170,121,30,.22)}
+.work figcaption strong{display:-webkit-box;overflow:hidden;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:1.02rem;line-height:1.3;transition:color .25s}
+.work a.work-card:hover figcaption strong{color:var(--ink)}
+.work figcaption > span{padding:.2rem .8rem;border:1px solid rgba(170,121,30,.45);border-radius:999px;font-size:.85rem;color:var(--ink)}
+.work a.work-card:hover .tag-chip{filter:brightness(1.12)}
+@media (prefers-reduced-motion:reduce){
+  .work a.work-card:hover figure{translate:none}
+  .work a.work-card:hover img{transform:none}
+}
+
+/* colour-coded labels, shared by cards and project pages */
+.work-tags{display:flex;flex-wrap:wrap;gap:.35rem}
+.tag-chip{display:inline-flex;align-items:center;padding:.2rem .7rem;border:1px solid var(--tag-line,rgba(170,121,30,.45));border-radius:999px;
+font-size:.8rem;line-height:1.3;color:var(--tag-ink,var(--ink));background:var(--tag-bg,rgba(170,121,30,.1))}
+.tag-chip[data-color="gold"]{--tag-ink:#e0ad4a;--tag-line:rgba(224,173,74,.5);--tag-bg:rgba(170,121,30,.16)}
+.tag-chip[data-color="sage"]{--tag-ink:#8fd0a8;--tag-line:rgba(143,208,168,.45);--tag-bg:rgba(111,188,147,.14)}
+.tag-chip[data-color="sky"]{--tag-ink:#9cc5e8;--tag-line:rgba(156,197,232,.45);--tag-bg:rgba(126,170,212,.14)}
+.tag-chip[data-color="rose"]{--tag-ink:#e8a2b4;--tag-line:rgba(232,162,180,.45);--tag-bg:rgba(208,98,98,.16)}
+.tag-chip[data-color="violet"]{--tag-ink:#c3a8e8;--tag-line:rgba(195,168,232,.45);--tag-bg:rgba(150,110,200,.16)}
+.tag-chip[data-color="sand"]{--tag-ink:#e6d3b3;--tag-line:rgba(230,211,179,.45);--tag-bg:rgba(230,211,179,.1)}
+
+@media (max-width:640px){
+  .work .grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem}
+}
+
+/* trust */
+.trust{background:radial-gradient(50% 40% at 50% 0%,rgba(170,121,30,.16),transparent 70%),var(--mist)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1px;margin:3rem 0 3.5rem;
+background:rgba(170,121,30,.32);border:1px solid rgba(170,121,30,.32);border-radius:22px;overflow:hidden}
+.stat{background:var(--paper);padding:2rem 1.8rem}
+.stat b{display:block;font:700 clamp(2.8rem,6vw,4.6rem)/1 var(--fd);letter-spacing:-.03em;color:var(--ink)}
+.stat span{display:block;margin-top:.6rem;color:var(--slate)}
+
+.logos{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:1rem;margin-bottom:3.5rem}
+.logos li{flex:1 1 150px;min-height:72px;display:grid;place-items:center;padding:.8rem 1rem;border:1px dashed rgba(236,225,226,.22);border-radius:var(--r)}
+.logos img{max-height:36px;width:auto;opacity:.75;transition:opacity .3s}
+.logos li:hover img{opacity:1}
+
+.quote{position:relative}
+.quote blockquote{font:600 clamp(1.4rem,2.8vw,2.2rem)/1.25 var(--fd);letter-spacing:-.02em;max-width:32ch;color:var(--blue)}
+.quote.big{padding:3.6rem clamp(1.5rem,4vw,3.2rem) 2.2rem;margin-bottom:1.5rem;border:1px solid rgba(170,121,30,.35);border-radius:26px;
+background:linear-gradient(160deg,rgba(236,225,226,.1),rgba(29,24,30,.7) 55%);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.quote.big::before{content:"“";position:absolute;top:.5rem;left:clamp(1.2rem,3.5vw,2.8rem);font:700 6rem/1 var(--fd);color:var(--ink)}
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem}
+.quote.sm{padding:1.8rem;border:1px solid rgba(170,121,30,.25);border-radius:22px;background:rgba(236,225,226,.04)}
+.quote.sm blockquote{font:500 1.1rem/1.5 var(--fb);letter-spacing:0;max-width:none}
+.quote figcaption{justify-content:flex-start;align-items:center;gap:.9rem;margin-top:1.4rem;padding:0}
+.quote figcaption img{width:48px;height:48px;border-radius:50%;background:var(--paper);object-fit:cover}
+.quote figcaption strong{color:var(--blue)}
+.quote figcaption span{display:block;color:var(--slate);font-size:.95rem}
+
+/* live portfolio cards */
+.portfolio-note{margin:1.6rem auto 0;text-align:center;color:var(--slate)}
+.portfolio-note[hidden]{display:none}
+.stats[hidden],.logos[hidden],.quotes[hidden],.quote[hidden]{display:none}
+.work a.work-card{display:flex;width:100%;min-width:0;text-decoration:none;color:inherit;border-radius:calc(var(--r) + 8px)}
+.work a.work-card:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+.work-card figcaption strong{color:var(--blue)}
+.work-blank{width:100%;aspect-ratio:3/4;border-radius:var(--r);
+background:radial-gradient(120% 120% at 20% 10%,rgba(170,121,30,.55),rgba(42,34,41,.92) 58%,#17121a),
+radial-gradient(rgba(236,225,226,.16) 1px,transparent 1px);
+background-size:auto,18px 18px}
